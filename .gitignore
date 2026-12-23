@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+.idea/
+.vscode/
+data/generated/
+artifacts/generated/
+*.log
+Thumbs.db
+.DS_Store
