@@ -75,3 +75,12 @@ training:
     l2_regularization: 1.0
 
   threshold_grid_size: 200
+
+service:
+  host: "127.0.0.1"
+  port: 8000
+  feature_timeout_ms: 30
+  latency_budget_ms: 100
+  queue_capacity: 100
+  fallback_action: "allow"
+  max_concurrent_requests: 32
