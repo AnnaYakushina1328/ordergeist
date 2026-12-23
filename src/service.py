@@ -97,6 +97,19 @@ def create_app(engine=None):
             else create_engine()
         )
 
+        if os.getenv("ORDERGEIST_MONITORING", "0") == "1":
+            import pandas as pd
+
+            from src.live_monitoring import LiveMonitoring
+
+            reference = pd.read_csv(
+                ROOT / "data/generated/full/train.csv.gz"
+            )
+
+            app.state.engine.live_monitor = LiveMonitoring(
+                reference
+            )
+
         yield
 
     app = FastAPI(
@@ -178,6 +191,27 @@ def create_app(engine=None):
             "queue": engine.queue.status(),
             "cache": engine.predictor.stats(),
         }
+
+    @app.get("/monitoring/status")
+    def monitoring_status(request: Request):
+        engine = request.app.state.engine
+
+        if engine.live_monitor is None:
+            return {
+                "enabled": False,
+                "reason": "Мониторинг отключён",
+            }
+
+        result = engine.live_monitor.status(
+            engine.queue.status()
+        )
+
+        result["enabled"] = True
+        result["monitoring_errors"] = (
+            engine.monitoring_errors
+        )
+
+        return result
 
     @app.post("/reviews/complete")
     def complete_review(request: Request):

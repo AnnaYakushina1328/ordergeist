@@ -1,0 +1,10 @@
+window,phase,code,severity,action,invalid_rate,feature,psi
+2,contract_break,CONTRACT_ERROR,critical,Проверить источник и изолировать ошибки данных,0.2,,
+2,contract_break,TECHNICAL_ERROR,critical,Диагностировать технические ошибки,,,
+2,contract_break,FALLBACK_HIGH,critical,Проверить модель и хранилище признаков,,,
+4,distribution_shift,DATA_DRIFT,warning,Исследовать распределение и дождаться меток,,amount_rub,0.9573637513754998
+4,distribution_shift,DATA_DRIFT,warning,Исследовать распределение и дождаться меток,,device_risk,8.902188480397545
+4,distribution_shift,BUDGET_RISK,warning,Пересмотреть интенсивность ручных проверок,,,
+5,shift_confirmation,DATA_DRIFT,warning,Исследовать распределение и дождаться меток,,amount_rub,0.9573637513754998
+5,shift_confirmation,DATA_DRIFT,warning,Исследовать распределение и дождаться меток,,device_risk,8.902188480397545
+5,shift_confirmation,BUDGET_RISK,critical,Пересмотреть интенсивность ручных проверок,,,

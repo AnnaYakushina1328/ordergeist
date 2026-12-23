@@ -1,0 +1,38 @@
+﻿seed: 2026
+
+technical:
+  window_seconds: 60
+  min_requests: 1000
+  max_error_rate: 0.01
+  max_p95_ms: 100
+  max_fallback_rate: 0.01
+
+contract:
+  max_invalid_rate: 0.01
+  max_unknown_category_rate: 0.05
+
+drift:
+  min_samples: 1000
+  bins: 10
+  psi_warning: 0.10
+  psi_critical: 0.25
+  epsilon: 0.000001
+
+quality:
+  label_delay_days: 7
+  min_samples: 1000
+  min_positives: 30
+  min_ready_fraction: 0.95
+
+budget:
+  monthly_limit: 3000
+  expected_monthly_orders: 200000
+  warning_utilization: 0.80
+  critical_utilization: 0.95
+  max_queue_utilization: 0.90
+
+simulation:
+  window_size: 10000
+  contract_break_fraction: 0.20
+  amount_scale: 2.5
+  device_risk_shift: 0.30

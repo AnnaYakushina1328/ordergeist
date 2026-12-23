@@ -36,6 +36,8 @@ class OrderEngine:
         self.store = store
         self.queue = queue
         self.event_log = event_log
+        self.live_monitor = None
+        self.monitoring_errors = 0
 
         self.timeout = (
             config["service"]["feature_timeout_ms"]
@@ -142,6 +144,8 @@ class OrderEngine:
                 version
             ]
 
+        monitoring_frame = None
+
         probability = None
         device_missing = None
         fallback = False
@@ -168,6 +172,11 @@ class OrderEngine:
                 device_missing = (
                     snapshot.device_risk is None
                 )
+
+                if self.live_monitor is not None:
+                    monitoring_frame = self.make_frame(
+                        order, snapshot
+                    )
 
                 probability = active_predictor.predict(
                     order,
@@ -246,6 +255,14 @@ class OrderEngine:
             self.event_log.append(
                 response.model_dump(mode="json")
             )
+
+            if self.live_monitor is not None:
+                try:
+                    self.live_monitor.observe(
+                        monitoring_frame, response
+                    )
+                except Exception:
+                    self.monitoring_errors += 1
 
             if shadow_version is not None and not fallback:
                 shadow_started = time.perf_counter()

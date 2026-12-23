@@ -1,0 +1,15 @@
+{
+  "windows": 5,
+  "processed_orders": 50000,
+  "contract_break_detected": true,
+  "drift_blocked_during_contract_break": true,
+  "contract_recovered": true,
+  "distribution_shift_detected": true,
+  "automatic_retraining": false,
+  "latency_measured": false,
+  "predictions_are_real": true,
+  "incidents_are_injected": true,
+  "queue_simulated": false,
+  "budget_used": 3000,
+  "budget_remaining": 0
+}

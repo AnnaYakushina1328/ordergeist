@@ -1,0 +1,447 @@
+[
+  {
+    "window_id": 1,
+    "contract": {
+      "rows": 10000,
+      "valid_rows": 10000,
+      "invalid_rows": 0,
+      "invalid_rate": 0.0,
+      "schema_error": false,
+      "missing_columns": [],
+      "violations": {
+        "amount_rub": 0,
+        "account_age_days": 0,
+        "payment_method": 0,
+        "orders_last_hour": 0,
+        "device_risk": 0,
+        "device_missing": 0
+      },
+      "unknown_category_rate": 0.0
+    },
+    "technical": {
+      "requests": 10000,
+      "error_rate": 0.0,
+      "fallback_rate": 0.0,
+      "missing_device_rate": 0.0429,
+      "p95_ms": null
+    },
+    "drift_status": "evaluated",
+    "drift": [
+      {
+        "feature": "amount_rub",
+        "psi": 0.0003100299817142668,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "account_age_days",
+        "psi": 0.0007132039659780447,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "orders_last_hour",
+        "psi": 0.0,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "device_risk",
+        "psi": 0.0008464350400631967,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "payment_method",
+        "psi": 0.00013564876072474783,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "device_missing",
+        "psi": 4.787305069297737e-05,
+        "status": "stable",
+        "samples": 10000
+      }
+    ],
+    "budget": {
+      "processed_orders": 10000,
+      "used": 124,
+      "remaining": 2876,
+      "utilization": 0.04133333333333333,
+      "order_progress": 0.05,
+      "review_rate": 0.0124,
+      "allowed_review_rate": 0.015,
+      "orders_until_exhaustion": 231935.48387096776,
+      "projected_exhaustion_order": 241935.48387096776,
+      "early_exhaustion": false,
+      "projected_early_exhaustion": false,
+      "queue_utilization": 0.0,
+      "status": "stable"
+    },
+    "signals": [],
+    "automatic_retraining": false,
+    "phase": "baseline",
+    "reviews": 124
+  },
+  {
+    "window_id": 2,
+    "contract": {
+      "rows": 10000,
+      "valid_rows": 8000,
+      "invalid_rows": 2000,
+      "invalid_rate": 0.2,
+      "schema_error": false,
+      "missing_columns": [],
+      "violations": {
+        "amount_rub": 0,
+        "account_age_days": 0,
+        "payment_method": 0,
+        "orders_last_hour": 0,
+        "device_risk": 2000,
+        "device_missing": 0
+      },
+      "unknown_category_rate": 0.0
+    },
+    "technical": {
+      "requests": 10000,
+      "error_rate": 0.2,
+      "fallback_rate": 0.2,
+      "missing_device_rate": 0.0429,
+      "p95_ms": null
+    },
+    "drift_status": "blocked_by_contract",
+    "drift": [],
+    "budget": {
+      "processed_orders": 20000,
+      "used": 217,
+      "remaining": 2783,
+      "utilization": 0.07233333333333333,
+      "order_progress": 0.1,
+      "review_rate": 0.01085,
+      "allowed_review_rate": 0.015,
+      "orders_until_exhaustion": 256497.69585253455,
+      "projected_exhaustion_order": 276497.69585253455,
+      "early_exhaustion": false,
+      "projected_early_exhaustion": false,
+      "queue_utilization": 0.0,
+      "status": "stable"
+    },
+    "signals": [
+      {
+        "code": "CONTRACT_ERROR",
+        "severity": "critical",
+        "action": "Проверить источник и изолировать ошибки данных",
+        "invalid_rate": 0.2
+      },
+      {
+        "code": "TECHNICAL_ERROR",
+        "severity": "critical",
+        "action": "Диагностировать технические ошибки"
+      },
+      {
+        "code": "FALLBACK_HIGH",
+        "severity": "critical",
+        "action": "Проверить модель и хранилище признаков"
+      }
+    ],
+    "automatic_retraining": false,
+    "phase": "contract_break",
+    "reviews": 93
+  },
+  {
+    "window_id": 3,
+    "contract": {
+      "rows": 10000,
+      "valid_rows": 10000,
+      "invalid_rows": 0,
+      "invalid_rate": 0.0,
+      "schema_error": false,
+      "missing_columns": [],
+      "violations": {
+        "amount_rub": 0,
+        "account_age_days": 0,
+        "payment_method": 0,
+        "orders_last_hour": 0,
+        "device_risk": 0,
+        "device_missing": 0
+      },
+      "unknown_category_rate": 0.0
+    },
+    "technical": {
+      "requests": 10000,
+      "error_rate": 0.0,
+      "fallback_rate": 0.0,
+      "missing_device_rate": 0.0429,
+      "p95_ms": null
+    },
+    "drift_status": "evaluated",
+    "drift": [
+      {
+        "feature": "amount_rub",
+        "psi": 0.0003100299817142668,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "account_age_days",
+        "psi": 0.0007132039659780447,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "orders_last_hour",
+        "psi": 0.0,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "device_risk",
+        "psi": 0.0008464350400631967,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "payment_method",
+        "psi": 0.00013564876072474783,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "device_missing",
+        "psi": 4.787305069297737e-05,
+        "status": "stable",
+        "samples": 10000
+      }
+    ],
+    "budget": {
+      "processed_orders": 30000,
+      "used": 341,
+      "remaining": 2659,
+      "utilization": 0.11366666666666667,
+      "order_progress": 0.15,
+      "review_rate": 0.011366666666666667,
+      "allowed_review_rate": 0.015,
+      "orders_until_exhaustion": 233929.61876832842,
+      "projected_exhaustion_order": 263929.61876832845,
+      "early_exhaustion": false,
+      "projected_early_exhaustion": false,
+      "queue_utilization": 0.0,
+      "status": "stable"
+    },
+    "signals": [],
+    "automatic_retraining": false,
+    "phase": "contract_recovery",
+    "reviews": 124
+  },
+  {
+    "window_id": 4,
+    "contract": {
+      "rows": 10000,
+      "valid_rows": 10000,
+      "invalid_rows": 0,
+      "invalid_rate": 0.0,
+      "schema_error": false,
+      "missing_columns": [],
+      "violations": {
+        "amount_rub": 0,
+        "account_age_days": 0,
+        "payment_method": 0,
+        "orders_last_hour": 0,
+        "device_risk": 0,
+        "device_missing": 0
+      },
+      "unknown_category_rate": 0.0
+    },
+    "technical": {
+      "requests": 10000,
+      "error_rate": 0.0,
+      "fallback_rate": 0.0,
+      "missing_device_rate": 0.0429,
+      "p95_ms": null
+    },
+    "drift_status": "evaluated",
+    "drift": [
+      {
+        "feature": "amount_rub",
+        "psi": 0.9573637513754998,
+        "status": "critical",
+        "samples": 10000
+      },
+      {
+        "feature": "account_age_days",
+        "psi": 0.0007132039659780447,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "orders_last_hour",
+        "psi": 0.0,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "device_risk",
+        "psi": 8.902188480397545,
+        "status": "critical",
+        "samples": 10000
+      },
+      {
+        "feature": "payment_method",
+        "psi": 0.00013564876072474783,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "device_missing",
+        "psi": 4.787305069297737e-05,
+        "status": "stable",
+        "samples": 10000
+      }
+    ],
+    "budget": {
+      "processed_orders": 40000,
+      "used": 2791,
+      "remaining": 209,
+      "utilization": 0.9303333333333333,
+      "order_progress": 0.2,
+      "review_rate": 0.069775,
+      "allowed_review_rate": 0.015,
+      "orders_until_exhaustion": 2995.3421712647796,
+      "projected_exhaustion_order": 42995.34217126478,
+      "early_exhaustion": false,
+      "projected_early_exhaustion": true,
+      "queue_utilization": 0.0,
+      "status": "warning"
+    },
+    "signals": [
+      {
+        "code": "DATA_DRIFT",
+        "severity": "warning",
+        "action": "Исследовать распределение и дождаться меток",
+        "feature": "amount_rub",
+        "psi": 0.9573637513754998
+      },
+      {
+        "code": "DATA_DRIFT",
+        "severity": "warning",
+        "action": "Исследовать распределение и дождаться меток",
+        "feature": "device_risk",
+        "psi": 8.902188480397545
+      },
+      {
+        "code": "BUDGET_RISK",
+        "severity": "warning",
+        "action": "Пересмотреть интенсивность ручных проверок"
+      }
+    ],
+    "automatic_retraining": false,
+    "phase": "distribution_shift",
+    "reviews": 2450
+  },
+  {
+    "window_id": 5,
+    "contract": {
+      "rows": 10000,
+      "valid_rows": 10000,
+      "invalid_rows": 0,
+      "invalid_rate": 0.0,
+      "schema_error": false,
+      "missing_columns": [],
+      "violations": {
+        "amount_rub": 0,
+        "account_age_days": 0,
+        "payment_method": 0,
+        "orders_last_hour": 0,
+        "device_risk": 0,
+        "device_missing": 0
+      },
+      "unknown_category_rate": 0.0
+    },
+    "technical": {
+      "requests": 10000,
+      "error_rate": 0.0,
+      "fallback_rate": 0.0,
+      "missing_device_rate": 0.0429,
+      "p95_ms": null
+    },
+    "drift_status": "evaluated",
+    "drift": [
+      {
+        "feature": "amount_rub",
+        "psi": 0.9573637513754998,
+        "status": "critical",
+        "samples": 10000
+      },
+      {
+        "feature": "account_age_days",
+        "psi": 0.0007132039659780447,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "orders_last_hour",
+        "psi": 0.0,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "device_risk",
+        "psi": 8.902188480397545,
+        "status": "critical",
+        "samples": 10000
+      },
+      {
+        "feature": "payment_method",
+        "psi": 0.00013564876072474783,
+        "status": "stable",
+        "samples": 10000
+      },
+      {
+        "feature": "device_missing",
+        "psi": 4.787305069297737e-05,
+        "status": "stable",
+        "samples": 10000
+      }
+    ],
+    "budget": {
+      "processed_orders": 50000,
+      "used": 3000,
+      "remaining": 0,
+      "utilization": 1.0,
+      "order_progress": 0.25,
+      "review_rate": 0.06,
+      "allowed_review_rate": 0.015,
+      "orders_until_exhaustion": 0,
+      "projected_exhaustion_order": null,
+      "early_exhaustion": true,
+      "projected_early_exhaustion": false,
+      "queue_utilization": 0.0,
+      "status": "critical"
+    },
+    "signals": [
+      {
+        "code": "DATA_DRIFT",
+        "severity": "warning",
+        "action": "Исследовать распределение и дождаться меток",
+        "feature": "amount_rub",
+        "psi": 0.9573637513754998
+      },
+      {
+        "code": "DATA_DRIFT",
+        "severity": "warning",
+        "action": "Исследовать распределение и дождаться меток",
+        "feature": "device_risk",
+        "psi": 8.902188480397545
+      },
+      {
+        "code": "BUDGET_RISK",
+        "severity": "critical",
+        "action": "Пересмотреть интенсивность ручных проверок"
+      }
+    ],
+    "automatic_retraining": false,
+    "phase": "shift_confirmation",
+    "reviews": 209
+  }
+]

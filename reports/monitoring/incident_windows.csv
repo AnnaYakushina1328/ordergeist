@@ -1,0 +1,6 @@
+window,phase,requests,invalid_rate,fallback_rate,drift_status,reviews,budget_used,budget_remaining,budget_overflow,signals
+1,baseline,10000,0.0,0.0,evaluated,124,124,2876,0,0
+2,contract_break,10000,0.2,0.2,blocked_by_contract,93,217,2783,0,3
+3,contract_recovery,10000,0.0,0.0,evaluated,124,341,2659,0,0
+4,distribution_shift,10000,0.0,0.0,evaluated,2450,2791,209,0,3
+5,shift_confirmation,10000,0.0,0.0,evaluated,209,3000,0,2241,3
