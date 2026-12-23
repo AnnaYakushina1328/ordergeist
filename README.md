@@ -84,3 +84,21 @@ Ordergeist оценивает риск каждого заказа и решае
 - [Подход к обучению](docs/training.md)
 - [Результаты обучения](reports/evaluation/training_full.json)
 - [Сравнение моделей](reports/evaluation/ladder_full.csv)
+
+## Оценка на закрытом тесте
+
+    uv run python -m src.evaluate
+    uv run python -m src.visualize
+
+После обучения проверяем зафиксированную модель
+на новых данных. Считаем стоимость ошибок, доверительный
+интервал экономии, качество по группам и калибровку.
+
+Также проверяем, как система расходует бюджет
+ручных проверок на полном месячном потоке.
+
+- [Протокол оценки](docs/evaluation.md)
+- [Результаты тестирования](reports/evaluation/test_full.json)
+- [Сравнение моделей](reports/evaluation/test_models_full.csv)
+- [Качество по группам](reports/evaluation/slices_full.csv)
+- [Интерактивный отчёт](reports/evaluation/evaluation_full.html)
