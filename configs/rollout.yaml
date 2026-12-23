@@ -1,0 +1,25 @@
+﻿stable_model: rule
+candidate_model: logistic
+
+stable_version: v1
+candidate_version: v2
+
+canary_share: 0.10
+assignment_salt: ordergeist-2026
+
+window_seconds: 60
+min_window_requests: 1000
+
+max_error_rate: 0.01
+max_p95_ms: 100
+consecutive_bad_windows: 2
+
+simulation:
+  seed: 2026
+  requests_per_window: 15000
+  stable_windows: 2
+  shadow_windows: 3
+  healthy_canary_windows: 3
+  incident_windows: 2
+  recovery_windows: 2
+  injected_error_rate: 0.20

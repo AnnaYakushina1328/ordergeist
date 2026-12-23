@@ -1,4 +1,4 @@
-﻿project:
+project:
   name: Ordergeist
   seed: 2026
   version: "0.1.0"
@@ -32,12 +32,6 @@ business:
   false_negative_cost: 8000
   false_positive_cost: 150
   monthly_review_limit: 3000
-
-service:
-  latency_budget_ms: 100
-  feature_timeout_ms: 20
-  peak_rps: 50
-  model_version: "v1"
 
 evaluation:
   bootstrap_iterations: 1000
@@ -76,11 +70,14 @@ training:
 
   threshold_grid_size: 200
 
+
 service:
-  host: "127.0.0.1"
-  port: 8000
-  feature_timeout_ms: 30
   latency_budget_ms: 100
+  feature_timeout_ms: 30
+  peak_rps: 50
+  model_version: v1
+  host: 127.0.0.1
+  port: 8000
   queue_capacity: 100
-  fallback_action: "allow"
+  fallback_action: allow
   max_concurrent_requests: 32

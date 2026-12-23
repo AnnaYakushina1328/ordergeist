@@ -1,0 +1,26 @@
+[
+  {
+    "timestamp": "2026-12-23T21:01:22.237144+00:00",
+    "from": "stable",
+    "to": "shadow",
+    "candidate_share": 0.0,
+    "reason": "Начат теневой выпуск",
+    "virtual_minute": 3
+  },
+  {
+    "timestamp": "2026-12-23T21:01:23.581508+00:00",
+    "from": "shadow",
+    "to": "canary",
+    "candidate_share": 0.1,
+    "reason": "Начат канареечный выпуск",
+    "virtual_minute": 6
+  },
+  {
+    "timestamp": "2026-12-23T21:01:26.090734+00:00",
+    "from": "canary",
+    "to": "rollback",
+    "candidate_share": 0.0,
+    "reason": "Превышена доля технических ошибок",
+    "virtual_minute": 10
+  }
+]

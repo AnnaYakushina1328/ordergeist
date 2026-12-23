@@ -22,6 +22,10 @@ class OrderEngine:
         config,
     ):
         self.bundle = bundle
+        self.rollout = None
+        self.registry = None
+        self.version_predictors = {}
+        self.shadow_events = []
 
         self.predictor = Predictor(
             bundle,
@@ -44,6 +48,31 @@ class OrderEngine:
 
         self.completed = {}
         self.lock = RLock()
+
+    def configure_rollout(self, registry, controller):
+        from collections import deque
+
+        stable_bundle = registry.get(controller.stable)
+
+        if tuple(stable_bundle["features"]) != tuple(
+            self.bundle["features"]
+        ):
+            raise ValueError("Несовместимый контракт")
+
+        self.registry = registry
+        self.rollout = controller
+
+        self.version_predictors = {
+            version: Predictor(bundle, cache_size=0)
+            for version, bundle in registry.bundles.items()
+        }
+
+        self.bundle = stable_bundle
+        self.predictor = self.version_predictors[
+            controller.stable
+        ]
+
+        self.shadow_events = deque(maxlen=10000)
 
     def make_frame(self, order, snapshot):
         """Собирает признаки в формате обученной модели."""
@@ -99,6 +128,20 @@ class OrderEngine:
 
                 return old_response
 
+        active_bundle = self.bundle
+        active_predictor = self.predictor
+        shadow_version = None
+
+        if self.rollout is not None:
+            version, shadow_version = self.rollout.plan(
+                order.user_id
+            )
+
+            active_bundle = self.registry.get(version)
+            active_predictor = self.version_predictors[
+                version
+            ]
+
         probability = None
         device_missing = None
         fallback = False
@@ -126,7 +169,7 @@ class OrderEngine:
                     snapshot.device_risk is None
                 )
 
-                probability = self.predictor.predict(
+                probability = active_predictor.predict(
                     order,
                     snapshot,
                 )
@@ -165,7 +208,7 @@ class OrderEngine:
                 review, reason = self.queue.submit(
                     order.order_id,
                     probability,
-                    self.bundle["threshold"],
+                    active_bundle["threshold"],
                 )
 
             status = self.queue.status()
@@ -181,8 +224,8 @@ class OrderEngine:
 
                 reason=reason,
 
-                model_name=self.bundle["name"],
-                model_version=self.bundle["version"],
+                model_name=active_bundle["name"],
+                model_version=active_bundle["version"],
 
                 fallback=fallback,
                 device_missing=device_missing,
@@ -203,5 +246,40 @@ class OrderEngine:
             self.event_log.append(
                 response.model_dump(mode="json")
             )
+
+            if shadow_version is not None and not fallback:
+                shadow_started = time.perf_counter()
+
+                try:
+                    shadow_probability = (
+                        self.version_predictors[
+                            shadow_version
+                        ].predict(order, snapshot)
+                    )
+
+                    if not (
+                        np.isfinite(shadow_probability)
+                        and 0 <= shadow_probability <= 1
+                    ):
+                        raise ValueError(
+                            "Некорректный теневой прогноз"
+                        )
+
+                    shadow_error = False
+
+                except Exception:
+                    shadow_probability = None
+                    shadow_error = True
+
+                self.shadow_events.append({
+                    "order_id": order.order_id,
+                    "user_id": order.user_id,
+                    "version": shadow_version,
+                    "probability": shadow_probability,
+                    "error": shadow_error,
+                    "processing_ms": (
+                        time.perf_counter() - shadow_started
+                    ) * 1000,
+                })
 
             return response

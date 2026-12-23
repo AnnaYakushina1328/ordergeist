@@ -1,0 +1,25 @@
+{
+  "requests": 180000,
+  "windows": 12,
+  "final_mode": "rollback",
+  "rollback_minute": 10,
+  "shadow_predictions": 45000,
+  "shadow_served_by_stable": true,
+  "stable_user_assignment": true,
+  "recovery_requests": 30000,
+  "recovery_errors": 0,
+  "recovery_all_stable": true,
+  "recovery_error_rate": 0.0,
+  "queue": {
+    "monthly_limit": 3000,
+    "used": 3000,
+    "remaining": 0,
+    "budget_overflow": 4679,
+    "queue_size": 0,
+    "queue_capacity": 100,
+    "queue_overflow": 1082
+  },
+  "latencies_are_simulated": true,
+  "errors_are_injected": true,
+  "predictions_are_real": true
+}
