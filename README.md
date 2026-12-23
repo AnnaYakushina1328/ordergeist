@@ -64,3 +64,23 @@ Ordergeist оценивает риск каждого заказа и решае
 - [Подготовка признаков](docs/features.md)
 - [Статистика генерации](reports/data_full.json)
 - [Статистика выборок](reports/features_full.json)
+
+## Обучение моделей
+
+Быстрая проверка:
+
+    uv run python -m src.train --quick
+
+Обучение на полном наборе:
+
+    uv run python -m src.train
+
+Сравниваем простое правило, логистическую регрессию
+и градиентный бустинг.
+
+Модель выбирается по стоимости ошибок с учётом
+ограниченного бюджета ручной проверки.
+
+- [Подход к обучению](docs/training.md)
+- [Результаты обучения](reports/evaluation/training_full.json)
+- [Сравнение моделей](reports/evaluation/ladder_full.csv)

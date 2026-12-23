@@ -57,3 +57,21 @@ monitoring:
   psi_warning: 0.1
   psi_critical: 0.25
   min_window_size: 1000
+
+training:
+  calibration_fraction: 0.5
+  random_state: 2026
+  threads: 4
+
+  logistic:
+    C: 1.0
+    max_iter: 500
+
+  boosting:
+    max_iter: 150
+    learning_rate: 0.08
+    max_leaf_nodes: 15
+    min_samples_leaf: 100
+    l2_regularization: 1.0
+
+  threshold_grid_size: 200
