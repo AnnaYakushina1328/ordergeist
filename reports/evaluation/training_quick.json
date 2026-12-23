@@ -1,0 +1,161 @@
+{
+  "dataset": "quick",
+  "seed": 2026,
+  "code_version": {
+    "commit": "66e633264509038aef11d28e8ae0cc3f758b1c33",
+    "working_tree_dirty": false
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.8.0"
+    }
+  },
+  "features": [
+    "amount_rub",
+    "account_age_days",
+    "payment_method",
+    "orders_last_hour",
+    "device_risk",
+    "device_missing"
+  ],
+  "training_config": {
+    "calibration_fraction": 0.5,
+    "random_state": 2026,
+    "threads": 4,
+    "logistic": {
+      "C": 1.0,
+      "max_iter": 500
+    },
+    "boosting": {
+      "max_iter": 150,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1.0
+    },
+    "threshold_grid_size": 200
+  },
+  "input_sha256": {
+    "train": "01b832f7d0ae5423f72424ab0d897db20d67bd6a448a199738a34dac811bfa82",
+    "validation": "98df15c056244f40c1316c34215933f70bb4d9ebbf34f23fcf991e89fe3b9d8a",
+    "config": "e92b18b7e6aed96a7924f367cf1572e647d6881e305af2f15152168e1c3e0472",
+    "lock": "d37c4bdff61631af1e6d9daed295d0b7650ab76f5dd7e3b30143f40c8cee7469"
+  },
+  "splits": {
+    "train": {
+      "rows": 17719,
+      "positives": 104,
+      "start": "2026-01-01 00:01:06+00:00",
+      "end": "2026-02-22 23:54:38+00:00"
+    },
+    "calibration": {
+      "rows": 3833,
+      "positives": 14,
+      "start": "2026-03-02 00:00:19+00:00",
+      "end": "2026-03-13 13:52:21+00:00"
+    },
+    "selection": {
+      "rows": 3833,
+      "positives": 16,
+      "start": "2026-03-13 13:56:20+00:00",
+      "end": "2026-03-24 23:55:41+00:00"
+    }
+  },
+  "test_used": false,
+  "selected_model": "rule",
+  "selected_threshold": 0.00864648513906825,
+  "selected_sha256": "cb5dfc09a0f7034e07e5c32afac37c753e5fcd34c48e84dd98c1db58220bc29d",
+  "results": [
+    {
+      "model": "rule",
+      "fit_seconds": 0.0014125999878160655,
+      "size_bytes": 740,
+      "sha256": "cb5dfc09a0f7034e07e5c32afac37c753e5fcd34c48e84dd98c1db58220bc29d",
+      "raw_brier": 0.03610866475354422,
+      "rows": 3833,
+      "positives": 16,
+      "fraud_rate": 0.004174276024002087,
+      "roc_auc": 0.6706592219020173,
+      "pr_auc": 0.009464647525280786,
+      "brier": 0.004152692727090661,
+      "log_loss": 0.026996238374840466,
+      "ece": 0.0005034293030858569,
+      "threshold": 0.00864648513906825,
+      "tp": 0,
+      "fp": 0,
+      "fn": 16,
+      "tn": 3817,
+      "reviews": 0,
+      "review_rate": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "cost_rub": 128000,
+      "cost_per_order_rub": 33.3942081920167,
+      "no_review_cost_rub": 128000,
+      "saved_rub": 0
+    },
+    {
+      "model": "logistic",
+      "fit_seconds": 0.05975939999916591,
+      "size_bytes": 2143,
+      "sha256": "55eaa1d106e9d075ed6c4283c4f9cc541f99b632ce5aae853e8a706a2be1039d",
+      "raw_brier": 0.004159874557849756,
+      "rows": 3833,
+      "positives": 16,
+      "fraud_rate": 0.004174276024002087,
+      "roc_auc": 0.6480383809274299,
+      "pr_auc": 0.007366523819864573,
+      "brier": 0.0041560576660183216,
+      "log_loss": 0.02668325234696793,
+      "ece": 0.0004938436247226359,
+      "threshold": 0.03778086695744964,
+      "tp": 0,
+      "fp": 0,
+      "fn": 16,
+      "tn": 3817,
+      "reviews": 0,
+      "review_rate": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "cost_rub": 128000,
+      "cost_per_order_rub": 33.3942081920167,
+      "no_review_cost_rub": 128000,
+      "saved_rub": 0
+    },
+    {
+      "model": "boosting",
+      "fit_seconds": 0.3010927999857813,
+      "size_bytes": 103097,
+      "sha256": "751e1ad33ac37c3ebec2dcc542da9afff54ae92ecb44a4d151130c0426de235e",
+      "raw_brier": 0.004255071295867212,
+      "rows": 3833,
+      "positives": 16,
+      "fraud_rate": 0.004174276024002087,
+      "roc_auc": 0.4675301283730679,
+      "pr_auc": 0.005278042807328449,
+      "brier": 0.004157171031290814,
+      "log_loss": 0.02707805842523229,
+      "ece": 0.0005184510131523499,
+      "threshold": 0.0037685515330380865,
+      "tp": 0,
+      "fp": 0,
+      "fn": 16,
+      "tn": 3817,
+      "reviews": 0,
+      "review_rate": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "cost_rub": 128000,
+      "cost_per_order_rub": 33.3942081920167,
+      "no_review_cost_rub": 128000,
+      "saved_rub": 0
+    }
+  ]
+}

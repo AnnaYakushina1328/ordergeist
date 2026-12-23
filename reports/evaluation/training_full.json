@@ -1,0 +1,161 @@
+{
+  "dataset": "full",
+  "seed": 2026,
+  "code_version": {
+    "commit": "66e633264509038aef11d28e8ae0cc3f758b1c33",
+    "working_tree_dirty": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.8.0"
+    }
+  },
+  "features": [
+    "amount_rub",
+    "account_age_days",
+    "payment_method",
+    "orders_last_hour",
+    "device_risk",
+    "device_missing"
+  ],
+  "training_config": {
+    "calibration_fraction": 0.5,
+    "random_state": 2026,
+    "threads": 4,
+    "logistic": {
+      "C": 1.0,
+      "max_iter": 500
+    },
+    "boosting": {
+      "max_iter": 150,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1.0
+    },
+    "threshold_grid_size": 200
+  },
+  "input_sha256": {
+    "train": "9913fc6f15bf10f1a72006dabcaab1f1b0b17a46fcf9182c606183b198b278bf",
+    "validation": "948b1c4ce18449b5581af964d51ea50f4ba692bc152341749d4c8189b92a0c1b",
+    "config": "e92b18b7e6aed96a7924f367cf1572e647d6881e305af2f15152168e1c3e0472",
+    "lock": "d37c4bdff61631af1e6d9daed295d0b7650ab76f5dd7e3b30143f40c8cee7469"
+  },
+  "splits": {
+    "train": {
+      "rows": 353328,
+      "positives": 1758,
+      "start": "2026-01-01 00:00:04+00:00",
+      "end": "2026-02-22 23:59:56+00:00"
+    },
+    "calibration": {
+      "rows": 76751,
+      "positives": 349,
+      "start": "2026-03-02 00:00:11+00:00",
+      "end": "2026-03-13 11:41:05+00:00"
+    },
+    "selection": {
+      "rows": 76751,
+      "positives": 417,
+      "start": "2026-03-13 11:41:17+00:00",
+      "end": "2026-03-24 23:59:55+00:00"
+    }
+  },
+  "test_used": false,
+  "selected_model": "rule",
+  "selected_threshold": 0.005419273390640386,
+  "selected_sha256": "0c7b1c9475dbd31eb30f57d09140a9ffab409c15b65877a4679c1bce646f4463",
+  "results": [
+    {
+      "model": "rule",
+      "fit_seconds": 0.01421439999830909,
+      "size_bytes": 741,
+      "sha256": "0c7b1c9475dbd31eb30f57d09140a9ffab409c15b65877a4679c1bce646f4463",
+      "raw_brier": 0.03700135010232645,
+      "rows": 76751,
+      "positives": 417,
+      "fraud_rate": 0.005433153965420646,
+      "roc_auc": 0.6178062344842077,
+      "pr_auc": 0.011192836455667958,
+      "brier": 0.005402604145863259,
+      "log_loss": 0.03365925788353685,
+      "ece": 0.0009232012238945056,
+      "threshold": 0.005419273390640386,
+      "tp": 26,
+      "fp": 1016,
+      "fn": 391,
+      "tn": 75318,
+      "reviews": 1042,
+      "review_rate": 0.01357637034045159,
+      "precision": 0.02495201535508637,
+      "recall": 0.06235011990407674,
+      "cost_rub": 3280400,
+      "cost_per_order_rub": 42.74081119464242,
+      "no_review_cost_rub": 3336000,
+      "saved_rub": 55600
+    },
+    {
+      "model": "logistic",
+      "fit_seconds": 0.44945450001978315,
+      "size_bytes": 2139,
+      "sha256": "0ab277068179343d525bf6be311d02f95a10c7f699de6ae2414ff03da9a2acbf",
+      "raw_brier": 0.00539561552870202,
+      "rows": 76751,
+      "positives": 417,
+      "fraud_rate": 0.005433153965420646,
+      "roc_auc": 0.6345629603687292,
+      "pr_auc": 0.01126978165220541,
+      "brier": 0.005396003085213254,
+      "log_loss": 0.03313975528057748,
+      "ece": 0.0009149340175344466,
+      "threshold": 0.015234043608965466,
+      "tp": 13,
+      "fp": 410,
+      "fn": 404,
+      "tn": 75924,
+      "reviews": 423,
+      "review_rate": 0.005511328842620943,
+      "precision": 0.030732860520094562,
+      "recall": 0.03117505995203837,
+      "cost_rub": 3293500,
+      "cost_per_order_rub": 42.911493009863065,
+      "no_review_cost_rub": 3336000,
+      "saved_rub": 42500
+    },
+    {
+      "model": "boosting",
+      "fit_seconds": 1.2412044999946374,
+      "size_bytes": 112483,
+      "sha256": "80ae26cecd58bb4f5f490cbf477b87500cd90ed081e938a42feb6e659505ce3c",
+      "raw_brier": 0.005400961306697432,
+      "rows": 76751,
+      "positives": 417,
+      "fraud_rate": 0.005433153965420646,
+      "roc_auc": 0.608028681726194,
+      "pr_auc": 0.009227985742538717,
+      "brier": 0.005400447298210905,
+      "log_loss": 0.03348420979529787,
+      "ece": 0.0008595103686813898,
+      "threshold": 0.018381321058723553,
+      "tp": 13,
+      "fp": 514,
+      "fn": 404,
+      "tn": 75820,
+      "reviews": 527,
+      "review_rate": 0.006866360047426092,
+      "precision": 0.024667931688804556,
+      "recall": 0.03117505995203837,
+      "cost_rub": 3309100,
+      "cost_per_order_rub": 43.11474769058383,
+      "no_review_cost_rub": 3336000,
+      "saved_rub": 26900
+    }
+  ]
+}
