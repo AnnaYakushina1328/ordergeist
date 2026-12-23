@@ -1,4 +1,4 @@
-﻿import asyncio
+import asyncio
 import time
 
 from threading import RLock
@@ -6,7 +6,7 @@ from threading import RLock
 import numpy as np
 import pandas as pd
 
-from src.models import predict_probability
+from src.predictor import Predictor
 from src.schemas import PredictionResponse
 
 
@@ -22,6 +22,13 @@ class OrderEngine:
         config,
     ):
         self.bundle = bundle
+
+        self.predictor = Predictor(
+            bundle,
+            cache_size=config["service"].get(
+                "cache_size", 0
+            ),
+        )
         self.store = store
         self.queue = queue
         self.event_log = event_log
@@ -115,20 +122,13 @@ class OrderEngine:
 
         if not fallback:
             try:
-                frame = self.make_frame(
+                device_missing = (
+                    snapshot.device_risk is None
+                )
+
+                probability = self.predictor.predict(
                     order,
                     snapshot,
-                )
-
-                device_missing = bool(
-                    frame.iloc[0]["device_missing"]
-                )
-
-                probability = float(
-                    predict_probability(
-                        self.bundle,
-                        frame,
-                    )[0]
                 )
 
                 if not (

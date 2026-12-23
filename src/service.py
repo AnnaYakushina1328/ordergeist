@@ -1,4 +1,5 @@
-﻿import json
+import json
+import os
 
 from contextlib import asynccontextmanager
 
@@ -40,6 +41,10 @@ def load_bundle():
 
 def create_engine():
     config = load_config()
+
+    config["service"]["cache_size"] = int(
+        os.getenv("ORDERGEIST_CACHE_SIZE", "0")
+    )
 
     store = LocalFeatureStore()
 
@@ -171,6 +176,7 @@ def create_app(engine=None):
         return {
             "service": engine.event_log.summary(),
             "queue": engine.queue.status(),
+            "cache": engine.predictor.stats(),
         }
 
     @app.post("/reviews/complete")

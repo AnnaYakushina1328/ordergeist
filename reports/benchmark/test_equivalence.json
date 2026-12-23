@@ -1,0 +1,12 @@
+{
+  "test_rows": 153379,
+  "unique_feature_sets": 153379,
+  "duplicate_feature_sets": 0,
+  "duplicate_rate": 0.0,
+  "max_probability_difference": 0.0,
+  "probabilities_equal": true,
+  "same_threshold_decisions": true,
+  "lru_test_rows": 1000,
+  "lru_max_difference": 0.0,
+  "lru_hits": 1000
+}

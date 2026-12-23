@@ -1,0 +1,56 @@
+{
+  "rows": 2000,
+  "max_probability_difference": 0.0,
+  "same_threshold_decisions": true,
+  "probabilities_equal": true,
+  "timings": [
+    {
+      "mode": "baseline",
+      "repeat": 0,
+      "median_ms": 0.8517499954905361,
+      "p95_ms": 0.9412150058778934
+    },
+    {
+      "mode": "baseline",
+      "repeat": 1,
+      "median_ms": 0.8661000174470246,
+      "p95_ms": 1.0410450093331745
+    },
+    {
+      "mode": "baseline",
+      "repeat": 2,
+      "median_ms": 0.8509999897796661,
+      "p95_ms": 0.9454249826376326
+    },
+    {
+      "mode": "optimized",
+      "repeat": 0,
+      "median_ms": 0.000200001522898674,
+      "p95_ms": 0.000300002284348011
+    },
+    {
+      "mode": "optimized",
+      "repeat": 1,
+      "median_ms": 0.000200001522898674,
+      "p95_ms": 0.000300002284348011
+    },
+    {
+      "mode": "optimized",
+      "repeat": 2,
+      "median_ms": 0.000200001522898674,
+      "p95_ms": 0.000300002284348011
+    }
+  ],
+  "model_call_only": {
+    "median_ms": 0.6373499927576631,
+    "p95_ms": 0.762149981164839
+  },
+  "cache": {
+    "enabled": true,
+    "hits": 6136,
+    "misses": 64,
+    "size": 64,
+    "capacity": 4096,
+    "hit_rate": 0.9896774193548387
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.13.18",
+  "physical_cores": 16,
+  "logical_cores": 24,
+  "ram_gb": 15.711174011230469,
+  "threads": 1,
+  "duration_seconds": 10,
+  "repeats": 3,
+  "rates": [
+    10,
+    50,
+    100,
+    200
+  ],
+  "seed": 2026,
+  "artifact_size_mb": 0.0007066726684570312
+}
