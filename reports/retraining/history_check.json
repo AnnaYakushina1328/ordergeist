@@ -1,0 +1,28 @@
+{
+  "historical_features_unchanged": true,
+  "compared_rows": 860209,
+  "splits": {
+    "train": {
+      "rows": 353328,
+      "equal": true,
+      "sha256": "9913fc6f15bf10f1a72006dabcaab1f1b0b17a46fcf9182c606183b198b278bf"
+    },
+    "validation": {
+      "rows": 153502,
+      "equal": true,
+      "sha256": "948b1c4ce18449b5581af964d51ea50f4ba692bc152341749d4c8189b92a0c1b"
+    },
+    "test": {
+      "rows": 153379,
+      "equal": true,
+      "sha256": "4b04c73c11d5d609219ac7b3d149dfc92d60e41a3a36ce5d0657ccee279278ba"
+    },
+    "replay": {
+      "rows": 200000,
+      "equal": true,
+      "sha256": "4773659361a5497fe629470763c8a3c07d06d8d84c6ba22bea4dd4e5d8943bcd"
+    }
+  },
+  "relative_tolerance": 1e-10,
+  "absolute_tolerance": 1e-10
+}

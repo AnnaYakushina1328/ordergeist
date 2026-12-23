@@ -1,0 +1,61 @@
+{
+  "seed": 2027,
+  "historical_orders": 1000000,
+  "new_orders": 400000,
+  "total_orders": 1400000,
+  "new_fraud": 2905,
+  "new_fraud_rate": 0.0072625,
+  "intercept": -6.409257613538648,
+  "historical_files_unchanged": true,
+  "historical_sha256": {
+    "orders.csv.gz": "c888e7015503d8ab5bc3764ffd7b26ddc1c618c6cb99caa1b02e12caf482e9fb",
+    "device_events.csv.gz": "6cf93d2fb6712e6feaab20529c38cc84d73993a0c4a82baf8863d187c8933549",
+    "labels.csv.gz": "4d6473a83b2814c473afcffb4b47f8d69dbfff5896fe65409217fefffcffcc72",
+    "oracle.csv.gz": "5ed357b276780aaed9d438a457f1ec0cd1b4c19b4c9487a17e316e37cbb50014"
+  },
+  "features_sha256": "38a55e4a4b7114437e3de0b06d1378a8642a2f376a6eeea136df06f0d5574dd5",
+  "monthly_statistics": [
+    {
+      "month": 0,
+      "size": 200000,
+      "sum": 998,
+      "mean": 0.00499
+    },
+    {
+      "month": 1,
+      "size": 200000,
+      "sum": 1005,
+      "mean": 0.005025
+    },
+    {
+      "month": 2,
+      "size": 200000,
+      "sum": 976,
+      "mean": 0.00488
+    },
+    {
+      "month": 3,
+      "size": 200000,
+      "sum": 942,
+      "mean": 0.00471
+    },
+    {
+      "month": 4,
+      "size": 200000,
+      "sum": 1423,
+      "mean": 0.007115
+    },
+    {
+      "month": 5,
+      "size": 200000,
+      "sum": 1450,
+      "mean": 0.00725
+    },
+    {
+      "month": 6,
+      "size": 200000,
+      "sum": 1455,
+      "mean": 0.007275
+    }
+  ]
+}

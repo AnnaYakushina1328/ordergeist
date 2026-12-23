@@ -1,0 +1,27 @@
+seed: 2027
+candidate_version: v3
+incumbent_version: v1
+
+extension:
+  months: 2
+  amount_multiplier: 1.35
+  device_risk_shift: 0.12
+
+periods:
+  train: [0, 150]
+  calibration: [150, 165]
+  selection: [165, 180]
+  evaluation: [180, 210]
+
+gates:
+  require_positive_savings: true
+  require_positive_ci: true
+  require_pr_auc_not_lower: true
+  max_monthly_reviews: 3000
+  max_p95_ms: 100
+  max_error_rate: 0.01
+
+schedule:
+  interval_days: 30
+  label_delay_days: 7
+  automatic_promotion: false

@@ -1,0 +1,83 @@
+{
+  "version": "v3",
+  "model": "logistic",
+  "features": [
+    "amount_rub",
+    "account_age_days",
+    "payment_method",
+    "orders_last_hour",
+    "device_risk",
+    "device_missing"
+  ],
+  "threshold": 0.016858012572258267,
+  "fit_seconds": 1.0283150000032037,
+  "size_bytes": 2140,
+  "sha256": "269e3bfe5bdede07d6d6103591fe4d49f2e8a8f552d9800c6fbff083b295b416",
+  "code_version": {
+    "commit": "7e72fe1f0699fb6ecf1427e0e6a37d0b7127c82a",
+    "working_tree_dirty": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.8.0"
+    }
+  },
+  "training_config": {
+    "calibration_fraction": 0.5,
+    "random_state": 2026,
+    "threads": 4,
+    "logistic": {
+      "C": 1.0,
+      "max_iter": 500
+    },
+    "boosting": {
+      "max_iter": 150,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1.0
+    },
+    "threshold_grid_size": 200
+  },
+  "evaluation_used": false,
+  "input_sha256": {
+    "train": "e1920f9fe5ea14cd486c08e280ed44dbb3b089ca7d391ca7e286a7e584dca7d3",
+    "calibration": "349d3864b446bb4cc5400ed24ce2c656c2b2fd32ad41f8f083fa758e1e5d3352",
+    "selection": "bda0ab97a8b4b95ae624853c808b03d106d40f8e11e3e21747ee5dd55eb21798"
+  },
+  "config_sha256": "d8a10b70b4d9fabbea3378e7921f4bbaaf9ee268991088c715407af4fba5ec63",
+  "lock_sha256": "d37c4bdff61631af1e6d9daed295d0b7650ab76f5dd7e3b30143f40c8cee7469",
+  "selection_quality": {
+    "rows": 53385,
+    "positives": 400,
+    "fraud_rate": 0.007492741406762199,
+    "roc_auc": 0.6107590355761063,
+    "pr_auc": 0.013673053740456508,
+    "brier": 0.007424081281075321,
+    "log_loss": 0.043448056336898265,
+    "ece": 2.589230391022556e-05
+  },
+  "selection_business": {
+    "threshold": 0.016858012572258267,
+    "rows": 53385,
+    "tp": 20,
+    "fp": 624,
+    "fn": 380,
+    "tn": 52361,
+    "reviews": 644,
+    "review_rate": 0.012063313664887141,
+    "precision": 0.031055900621118012,
+    "recall": 0.05,
+    "cost_rub": 3133600,
+    "cost_per_order_rub": 58.69813618057507,
+    "no_review_cost_rub": 3200000,
+    "saved_rub": 66400
+  }
+}

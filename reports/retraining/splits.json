@@ -1,0 +1,42 @@
+{
+  "train": {
+    "period_start": "2026-01-01 00:00:00+00:00",
+    "period_end": "2026-05-31 00:00:00+00:00",
+    "label_cutoff": "2026-05-31 00:00:00+00:00",
+    "total_rows": 1000000,
+    "mature_rows": 953182,
+    "excluded_immature": 46818,
+    "positives": 5035,
+    "sha256": "e1920f9fe5ea14cd486c08e280ed44dbb3b089ca7d391ca7e286a7e584dca7d3"
+  },
+  "calibration": {
+    "period_start": "2026-05-31 00:00:00+00:00",
+    "period_end": "2026-06-15 00:00:00+00:00",
+    "label_cutoff": "2026-06-15 00:00:00+00:00",
+    "total_rows": 99843,
+    "mature_rows": 53296,
+    "excluded_immature": 46547,
+    "positives": 399,
+    "sha256": "349d3864b446bb4cc5400ed24ce2c656c2b2fd32ad41f8f083fa758e1e5d3352"
+  },
+  "selection": {
+    "period_start": "2026-06-15 00:00:00+00:00",
+    "period_end": "2026-06-30 00:00:00+00:00",
+    "label_cutoff": "2026-06-30 00:00:00+00:00",
+    "total_rows": 100157,
+    "mature_rows": 53385,
+    "excluded_immature": 46772,
+    "positives": 400,
+    "sha256": "bda0ab97a8b4b95ae624853c808b03d106d40f8e11e3e21747ee5dd55eb21798"
+  },
+  "evaluation": {
+    "period_start": "2026-06-30 00:00:00+00:00",
+    "period_end": "2026-07-30 00:00:00+00:00",
+    "label_cutoff": "2026-07-30 00:00:00+00:00",
+    "total_rows": 200000,
+    "mature_rows": 153021,
+    "excluded_immature": 46979,
+    "positives": 1117,
+    "sha256": "527a7b0986766494e03054704d4f6508106b038bbe6d4caedc57756532d43245"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "status": "rejected",
+  "active_version": "v1",
+  "candidate_version": "v3",
+  "failed_checks": [
+    "latency",
+    "scheduled_latency",
+    "throughput"
+  ],
+  "pending_checks": [],
+  "checks": {
+    "positive_savings": true,
+    "positive_confidence_interval": true,
+    "pr_auc_not_lower": true,
+    "monthly_budget": true,
+    "latency": false,
+    "scheduled_latency": false,
+    "error_rate": true,
+    "throughput": false,
+    "complete_benchmark": true,
+    "feature_compatibility": true,
+    "historical_features_unchanged": true,
+    "automated_tests": true,
+    "independent_evaluation": true,
+    "active_artifact_unchanged": true
+  },
+  "automatic_promotion": false,
+  "shadow_allowed": false,
+  "timestamp_utc": "2026-12-23T21:32:31.065736+00:00",
+  "candidate_sha256": "269e3bfe5bdede07d6d6103591fe4d49f2e8a8f552d9800c6fbff083b295b416",
+  "active_artifact_sha256": "0c7b1c9475dbd31eb30f57d09140a9ffab409c15b65877a4679c1bce646f4463",
+  "active_artifact_unchanged": true,
+  "tests": {
+    "tests": 215,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "trigger": "Плановое обновление после обнаружения устойчивого дрейфа",
+  "responsible_role": "Ответственный за ML-систему",
+  "next_review_days": 30
+}
