@@ -1,0 +1,59 @@
+{
+  "seed": 2026,
+  "quick": true,
+  "orders": 50000,
+  "orders_per_month": 10000,
+  "users": 3715,
+  "intercept": -6.425263593252919,
+  "expected_train_fraud_rate": 0.005000000000000434,
+  "actual_fraud_rate": 0.00516,
+  "fraud_count": 258,
+  "monthly_statistics": [
+    {
+      "month": 1,
+      "orders": 10000,
+      "fraud": 67,
+      "fraud_rate": 0.0067,
+      "mean_amount": 4853.617993974049,
+      "mean_device_risk": 0.20755641552933649
+    },
+    {
+      "month": 2,
+      "orders": 10000,
+      "fraud": 50,
+      "fraud_rate": 0.005,
+      "mean_amount": 4877.505694030556,
+      "mean_device_risk": 0.2100929517748427
+    },
+    {
+      "month": 3,
+      "orders": 10000,
+      "fraud": 40,
+      "fraud_rate": 0.004,
+      "mean_amount": 4872.513262140536,
+      "mean_device_risk": 0.2070199391979444
+    },
+    {
+      "month": 4,
+      "orders": 10000,
+      "fraud": 42,
+      "fraud_rate": 0.0042,
+      "mean_amount": 5043.7002036328,
+      "mean_device_risk": 0.209012883007243
+    },
+    {
+      "month": 5,
+      "orders": 10000,
+      "fraud": 59,
+      "fraud_rate": 0.0059,
+      "mean_amount": 6782.124188181827,
+      "mean_device_risk": 0.3284342454163261
+    }
+  ],
+  "sha256": {
+    "orders.csv.gz": "8a822dc6a0ae828b46caada7d9bb756b732fa2f0763758ad6eac001682e3d548",
+    "device_events.csv.gz": "38414ed929e6d83a8f4c571d411965c5a034ae8305037e42cb24425be9b4621a",
+    "labels.csv.gz": "e2ccdd8f96ea0d0adb3d490ad268df3da9dbb83957cc3128fe1d5ee4bcf026b4",
+    "oracle.csv.gz": "c8a9181596fd791a79a44e9b43e97bd5e0f3835ef7bfccf5299b7b3c5f091e41"
+  }
+}

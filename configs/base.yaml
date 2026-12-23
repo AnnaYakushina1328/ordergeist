@@ -1,0 +1,59 @@
+﻿project:
+  name: Ordergeist
+  seed: 2026
+  version: "0.1.0"
+
+data:
+  start_date: "2026-01-01"
+  orders_per_month: 200000
+  days_per_month: 30
+  months: 5
+  users: 80000
+  fraud_rate: 0.005
+  label_delay_days: 7
+
+  payment_methods:
+    - card
+    - sbp
+    - cash_on_delivery
+
+  payment_probabilities:
+    - 0.60
+    - 0.30
+    - 0.10
+
+split:
+  train: [0, 60]
+  validation: [60, 90]
+  test: [90, 120]
+  replay: [120, 150]
+
+business:
+  false_negative_cost: 8000
+  false_positive_cost: 150
+  monthly_review_limit: 3000
+
+service:
+  latency_budget_ms: 100
+  feature_timeout_ms: 20
+  peak_rps: 50
+  model_version: "v1"
+
+evaluation:
+  bootstrap_iterations: 1000
+  confidence_level: 0.95
+  new_account_days: 7
+  high_amount_rub: 20000
+  high_device_risk: 0.8
+
+rollout:
+  canary_shares: [0.01, 0.05, 0.25, 1.0]
+  max_error_rate: 0.01
+  max_degraded_rate: 0.05
+  min_window_requests: 1000
+  consecutive_bad_windows: 2
+
+monitoring:
+  psi_warning: 0.1
+  psi_critical: 0.25
+  min_window_size: 1000
