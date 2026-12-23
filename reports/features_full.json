@@ -1,0 +1,71 @@
+{
+  "dataset": "full",
+  "features": [
+    "amount_rub",
+    "account_age_days",
+    "payment_method",
+    "orders_last_hour",
+    "device_risk",
+    "device_missing"
+  ],
+  "statistics": {
+    "train": {
+      "period_start": "2026-01-01 00:00:00+00:00",
+      "period_end": "2026-03-02 00:00:00+00:00",
+      "label_cutoff": "2026-03-02 00:00:00+00:00",
+      "total_rows": 400000,
+      "mature_rows": 353328,
+      "immature_rows": 46672,
+      "excluded_rows": 46672,
+      "saved_rows": 353328,
+      "known_fraud": 1758,
+      "missing_device_rate": 0.04431293302540416,
+      "mean_orders_last_hour": 0.013786057148032424
+    },
+    "validation": {
+      "period_start": "2026-03-02 00:00:00+00:00",
+      "period_end": "2026-04-01 00:00:00+00:00",
+      "label_cutoff": "2026-04-01 00:00:00+00:00",
+      "total_rows": 200000,
+      "mature_rows": 153502,
+      "immature_rows": 46498,
+      "excluded_rows": 46498,
+      "saved_rows": 153502,
+      "known_fraud": 766,
+      "missing_device_rate": 0.007348438456827924,
+      "mean_orders_last_hour": 0.01342653515915102
+    },
+    "test": {
+      "period_start": "2026-04-01 00:00:00+00:00",
+      "period_end": "2026-05-01 00:00:00+00:00",
+      "label_cutoff": "2026-05-01 00:00:00+00:00",
+      "total_rows": 200000,
+      "mature_rows": 153379,
+      "immature_rows": 46621,
+      "excluded_rows": 46621,
+      "saved_rows": 153379,
+      "known_fraud": 710,
+      "missing_device_rate": 0.0037228042952425038,
+      "mean_orders_last_hour": 0.013789371426336069
+    },
+    "replay": {
+      "period_start": "2026-05-01 00:00:00+00:00",
+      "period_end": "2026-05-31 00:00:00+00:00",
+      "label_cutoff": "2026-05-31 00:00:00+00:00",
+      "total_rows": 200000,
+      "mature_rows": 153182,
+      "immature_rows": 46818,
+      "excluded_rows": 0,
+      "saved_rows": 200000,
+      "known_fraud": 1114,
+      "missing_device_rate": 0.002245,
+      "mean_orders_last_hour": 0.01357
+    }
+  },
+  "sha256": {
+    "train": "9913fc6f15bf10f1a72006dabcaab1f1b0b17a46fcf9182c606183b198b278bf",
+    "validation": "948b1c4ce18449b5581af964d51ea50f4ba692bc152341749d4c8189b92a0c1b",
+    "test": "4b04c73c11d5d609219ac7b3d149dfc92d60e41a3a36ce5d0657ccee279278ba",
+    "replay": "4773659361a5497fe629470763c8a3c07d06d8d84c6ba22bea4dd4e5d8943bcd"
+  }
+}

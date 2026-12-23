@@ -1,0 +1,71 @@
+{
+  "dataset": "quick",
+  "features": [
+    "amount_rub",
+    "account_age_days",
+    "payment_method",
+    "orders_last_hour",
+    "device_risk",
+    "device_missing"
+  ],
+  "statistics": {
+    "train": {
+      "period_start": "2026-01-01 00:00:00+00:00",
+      "period_end": "2026-03-02 00:00:00+00:00",
+      "label_cutoff": "2026-03-02 00:00:00+00:00",
+      "total_rows": 20000,
+      "mature_rows": 17719,
+      "immature_rows": 2281,
+      "excluded_rows": 2281,
+      "saved_rows": 17719,
+      "known_fraud": 104,
+      "missing_device_rate": 0.043794796546080476,
+      "mean_orders_last_hour": 0.014447767932727581
+    },
+    "validation": {
+      "period_start": "2026-03-02 00:00:00+00:00",
+      "period_end": "2026-04-01 00:00:00+00:00",
+      "label_cutoff": "2026-04-01 00:00:00+00:00",
+      "total_rows": 10000,
+      "mature_rows": 7666,
+      "immature_rows": 2334,
+      "excluded_rows": 2334,
+      "saved_rows": 7666,
+      "known_fraud": 30,
+      "missing_device_rate": 0.006261414036003131,
+      "mean_orders_last_hour": 0.013827289329506914
+    },
+    "test": {
+      "period_start": "2026-04-01 00:00:00+00:00",
+      "period_end": "2026-05-01 00:00:00+00:00",
+      "label_cutoff": "2026-05-01 00:00:00+00:00",
+      "total_rows": 10000,
+      "mature_rows": 7606,
+      "immature_rows": 2394,
+      "excluded_rows": 2394,
+      "saved_rows": 7606,
+      "known_fraud": 35,
+      "missing_device_rate": 0.0034183539311070208,
+      "mean_orders_last_hour": 0.014067841178017355
+    },
+    "replay": {
+      "period_start": "2026-05-01 00:00:00+00:00",
+      "period_end": "2026-05-31 00:00:00+00:00",
+      "label_cutoff": "2026-05-31 00:00:00+00:00",
+      "total_rows": 10000,
+      "mature_rows": 7677,
+      "immature_rows": 2323,
+      "excluded_rows": 0,
+      "saved_rows": 10000,
+      "known_fraud": 47,
+      "missing_device_rate": 0.0028,
+      "mean_orders_last_hour": 0.0155
+    }
+  },
+  "sha256": {
+    "train": "01b832f7d0ae5423f72424ab0d897db20d67bd6a448a199738a34dac811bfa82",
+    "validation": "98df15c056244f40c1316c34215933f70bb4d9ebbf34f23fcf991e89fe3b9d8a",
+    "test": "ff7a6d65e922caf7b52e795c76dd072a36a6dc122cce875601fcc96741eb7a33",
+    "replay": "caefe6c6ac85173bd791003aa66af3165b82f70bc5fe837aefc199a2570179b2"
+  }
+}

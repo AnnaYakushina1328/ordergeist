@@ -41,3 +41,26 @@ Ordergeist оценивает риск каждого заказа и решае
 
 Проект в разработке. По мере выполнения экспериментов здесь
 будут появляться результаты, инструкции и выводы.
+
+## Подготовка данных
+
+Быстрый запуск на 50 000 заказов:
+
+    uv run python -m data.generate --quick
+    uv run python -m src.features --quick
+
+Полный запуск на 1 000 000 заказов:
+
+    uv run python -m data.generate
+    uv run python -m src.features
+
+Проверка:
+
+    uv run python -m pytest tests -v
+
+Подробнее:
+
+- [Контракт задачи](docs/task_contract.md)
+- [Подготовка признаков](docs/features.md)
+- [Статистика генерации](reports/data_full.json)
+- [Статистика выборок](reports/features_full.json)
